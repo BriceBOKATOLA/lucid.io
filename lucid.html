@@ -1,0 +1,124 @@
+<!-- File: lucid.html -->
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tableau blanc — Organigrammes</title>
+    <link rel="stylesheet" href="assets/css/lucid.css" />
+</head>
+
+<body>
+    <!-- Splash -->
+    <div id="splash" class="splash" role="status" aria-label="Chargement">
+        <div class="splash-card">
+            <!-- Option A: réutilise ton logo actuel (lettre dans un carré) -->
+            <div class="logo splash-logo">L</div>
+            <img class="splash-logo-img" src="assets/img/logo_lucid_transparent.png" alt="Logo">
+            <div class="splash-title">Lucid</div>
+            <div class="splash-sub">Chargement…</div>
+        </div>
+    </div>
+
+    <header class="topbar">
+        <div class="brand" aria-label="Lucid">
+            <div class="logo brand-logo">
+                <img class="brand-logo-img" src="assets/img/logo_lucid_transparent.png" alt="Lucid">
+            </div>
+        </div>
+
+        <div class="toolbar" role="toolbar" aria-label="Toolbar">
+            <button id="btnSelect" class="btn btn-primary" title="Mode sélection (V)">Select</button>
+            <button id="btnConnect" class="btn" title="Mode connexion (C)">Connect</button>
+            <button id="btnUndo" class="btn" title="Annuler (Ctrl+Z)">Undo</button>
+            <span class="sep"></span>
+
+            <button id="btnAddNode" class="btn" title="Ajouter un node (N)">+ Node</button>
+            <button id="btnAddChild" class="btn" title="Ajouter un enfant (Tab)">+ Child</button>
+            <button id="btnLayout" class="btn" title="Auto-layout">Layout</button>
+
+            <span class="sep"></span>
+
+            <button id="btnDelete" class="btn btn-danger" title="Supprimer (Del)">Delete</button>
+            <button id="btnReset" class="btn" title="Réinitialiser">Reset</button>
+
+            <span class="sep"></span>
+
+            <button id="btnZoomOut" class="btn" title="Zoom -">−</button>
+            <button id="btnZoomIn" class="btn" title="Zoom +">+</button>
+            <button id="btnFit" class="btn" title="Ajuster">Fit</button>
+            <button id="btnExportPng" class="btn" title="Télécharger l'organigramme en PNG">Export PNG</button>
+        </div>
+    </header>
+
+    <main class="main">
+        <div id="canvas" class="canvas" aria-label="Whiteboard">
+            <!-- Edges are in SCREEN space (not transformed). -->
+            <svg id="edgesLayer" class="edges" xmlns="http://www.w3.org/2000/svg"></svg>
+
+            <!-- Nodes are in WORLD space and get transformed (pan/zoom) via viewport transform. -->
+            <div id="viewport" class="viewport">
+                <div id="nodesLayer" class="nodes"></div>
+            </div>
+            <div id="contextMenu" class="context-menu" hidden role="menu" aria-label="Insertion">
+                <button class="ctx-item" data-action="insert-node" role="menuitem">
+                    <span class="ctx-ico">▢</span>
+                    <span class="ctx-label">Insérer node</span>
+                    <span class="ctx-hint">N</span>
+                </button>
+
+                <button class="ctx-item is-disabled" data-action="insert-child" role="menuitem" aria-disabled="true">
+                    <span class="ctx-ico">↳</span>
+                    <span class="ctx-label">Insérer child</span>
+                    <span class="ctx-hint">Tab</span>
+                </button>
+
+                <div class="ctx-sep" role="separator"></div>
+
+                <button class="ctx-item" data-action="cancel" role="menuitem">
+                    <span class="ctx-ico">✕</span>
+                    <span class="ctx-label">Annuler</span>
+                    <span class="ctx-hint">Esc</span>
+                </button>
+            </div>
+
+        </div>
+
+        <div class="hint">
+            <span>
+                <kbd>Double-clic</kbd> canvas : ajouter • <kbd>Drag</kbd> : déplacer • <kbd>Space</kbd>+drag : pan •
+                <kbd>Wheel</kbd> : zoom
+            </span>
+            <span>
+                <kbd>V</kbd> select • <kbd>C</kbd> connect • <kbd>N</kbd> add • <kbd>Tab</kbd> child • <kbd>Shift</kbd>
+                multi-select • <kbd>Del</kbd> delete
+            </span>
+        </div>
+    </main>
+    <div id="contextMenu" class="context-menu" hidden role="menu" aria-label="Insertion">
+        <button class="ctx-item" data-action="insert-node" role="menuitem">
+            <span class="ctx-ico">▢</span>
+            <span class="ctx-label">Insérer node</span>
+            <span class="ctx-hint">N</span>
+        </button>
+
+        <button class="ctx-item is-disabled" data-action="insert-child" role="menuitem" aria-disabled="true">
+            <span class="ctx-ico">↳</span>
+            <span class="ctx-label">Insérer child</span>
+            <span class="ctx-hint">Tab</span>
+        </button>
+
+        <div class="ctx-sep" role="separator"></div>
+
+        <button class="ctx-item" data-action="cancel" role="menuitem">
+            <span class="ctx-ico">✕</span>
+            <span class="ctx-label">Annuler</span>
+            <span class="ctx-hint">Esc</span>
+        </button>
+    </div>
+
+    <script src="assets/js/lucid.js"></script>
+</body>
+
+</html>
